@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Appointment Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        h1 { color: #333; text-align: center; }
+        nav { text-align: center; margin: 20px 0; }
+        nav a { display: inline-block; margin: 10px; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        nav a:hover { background: #0056b3; }
+        .welcome { text-align: center; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Doctor Appointment Management System</h1>
+    <nav>
+        <a href="/doctors">View Doctors</a>
+        <a href="/patients">View Patients</a>
+        <a href="/bookAppointment">Book Appointment</a>
+        <a href="/appointments">View Appointments</a>
+    </nav>
+    <div class="welcome">
+        <p>Welcome! Use the links above to manage doctors, patients, and appointments.</p>
+        <p>Sample data is pre-loaded. Try adding more or booking an appointment.</p>
+    </div>
+</body>
+</html>

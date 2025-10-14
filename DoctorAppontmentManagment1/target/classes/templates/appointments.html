@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Appointments List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        h1, h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #007bff; color: white; }
+        nav { text-align: center; margin: 20px 0; }
+        nav a { margin: 0 10px; text-decoration: none; color: #007bff; font-weight: bold; }
+        .empty { text-align: center; color: #666; font-style: italic; }
+        .status { padding: 4px 8px; border-radius: 4px; color: white; font-weight: bold; }
+        .scheduled { background: #007bff; }
+        .completed { background: #28a745; }
+    </style>
+</head>
+<body>
+    <h1>Appointments Management</h1>
+    <nav>
+        <a href="/">Home</a> | <a href="/doctors">Doctors</a> | <a href="/patients">Patients</a> | <a href="/bookAppointment">Book Appointment</a>
+    </nav>
+
+    <!-- List of Appointments -->
+    <h2>Scheduled Appointments</h2>
+    <table th:if="${!#lists.isEmpty(appointments)}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Patient</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="appointment : ${appointments}">
+                <td th:text="${appointment.id}"></td>
+                <td th:text="${appointment.doctor.name}"></td>
+                <td th:text="${appointment.patient.name}"></td>
+                <td th:text="${appointment.appointmentDateTime}"></td>
+                <td>
+                    <span class="status scheduled" th:if="${appointment.status == 'Scheduled'}" th:text="${appointment.status}"></span>
+                    <span class="status completed" th:if="${appointment.status == 'Completed'}" th:text="${appointment.status}"></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="empty" th:if="${#lists.isEmpty(appointments)}">No appointments found. Book one using the link above!</p>
+</body>
+</html>

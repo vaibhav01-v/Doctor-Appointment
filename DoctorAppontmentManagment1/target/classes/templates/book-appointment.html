@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Appointment</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        form { background: white; padding: 20px; margin: 20px 0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 500px; }
+        label { display: block; margin: 10px 0; font-weight: bold; }
+        input[type="datetime-local"], input[type="text"], select { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; }
+        input[type="submit"] { background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 10px; }
+        input[type="submit"]:hover { background: #218838; }
+        .error { color: #dc3545; background: #f8d7da; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        nav { text-align: center; margin: 20px 0; }
+        nav a { margin: 0 10px; text-decoration: none; color: #007bff; font-weight: bold; }
+        .info { color: #666; font-style: italic; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Book New Appointment</h1>
+    <nav>
+        <a href="/">Home</a> | <a href="/doctors">Doctors</a> | <a href="/patients">Patients</a> | <a href="/appointments">View Appointments</a>
+    </nav>
+
+    <!-- Error Message (if no doctors/patients) -->
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+
+    <!-- Booking Form (Simplified: Pre-selects first; displays available options) -->
+    <form th:action="@{/saveAppointment}" method="post" th:object="${appointment}">
+        <label>Available Doctors:</label>
+        <p class="info" th:each="doc : ${doctors}" th:text="${doc.name} + ' (' + ${doc.specialty} + ')'"></p>
+        <label>Available Patients:</label>
+        <p class="info" th:each="pat : ${patients}" th:text="${pat.name} + ' (' + ${pat.email} + ')'"></p>
+        
+        <label>Date & Time: 
+            <input type="datetime-local" th:field="*{appointmentDateTime}" required />
+        </label>
+        <label>Status: 
+            <input type="text" th:field="*{status}" value="Scheduled" readonly />
+        </label>
+        <input type="submit" value="Book Appointment" />
+    </form>
+    
+    <p class="info" th:if="${#lists.isEmpty(doctors)}">No doctors available. <a href="/doctors">Add one first!</a></p>
+    <p class="info" th:if="${#lists.isEmpty(patients)}">No patients available. <a href="/patients">Add one first!</a></p>
+</body>
+</html>
